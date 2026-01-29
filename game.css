@@ -1,0 +1,145 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body{
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+    padding: 30px;
+}
+
+h1{
+    text-align: center;
+    font-size: 36px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 30px;
+}
+
+.dicebox{
+    max-width: 420px;
+    margin: 0 auto 40px auto;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.dicebox img{
+    width: 110px;
+    transition: transform 0.3s ease;
+}
+
+.dicebox img.roll{
+    transform: rotate(360deg) scale(1.1);
+}
+
+#timer{
+    font-size: 18px;
+    font-weight: 500;
+    color: #4f46e5;
+    background: #eef2ff;
+    padding: 8px 18px;
+    border-radius: 20px;
+}
+
+#p-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.p-box{
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.p-box:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+}
+
+.p-box.active{
+    border: 2px solid #6366f1;
+    box-shadow: 0 0 0 4px rgba(99,102,241,0.2);
+}
+
+.p-box h2{
+    font-size: 20px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.p-box p{
+    font-size: 15px;
+    color: #475569;
+}
+
+.p-box button{
+    margin-top: auto;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: white;
+    transition: all 0.2s ease;
+}
+
+.p-box button:hover{
+    box-shadow: 0 10px 20px rgba(79,70,229,0.4);
+    transform: translateY(-2px);
+}
+
+.p-box button:disabled{
+    background: #c7d2fe;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.p-box table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.p-box th,
+.p-box td{
+    padding: 6px 8px;
+    text-align: center;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.p-box th{
+    background: #eef2ff;
+    font-weight: 600;
+}
+
+@media (max-width: 600px){
+    h1{
+        font-size: 28px;
+    }
+
+    .dicebox{
+        padding: 20px;
+    }
+}

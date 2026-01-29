@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Game</title>
+    <link rel = "stylesheet" href = "home.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="badge">🎲</div>
+
+    <h2>Dice Game</h2>
+    <p>Enter the number of players to begin</p>
+
+    <div class="input-group">
+        <input type="number" id="num" min="2" max="6" placeholder="Players (2–6)">
+        <span class="hint">Recommended: 2 to 6 players</span>
+        <span class="error" id="error">Enter a valid number (2–6)</span>
+    </div>
+
+    <button id="start" onclick="Startgame()">Start Game</button>
+</div>
+
+<script>
+    const input = document.getElementById("num");
+    const error = document.getElementById("error");
+    const button = document.getElementById("start");
+
+    input.addEventListener("input", () => {
+        const val = Number(input.value);
+
+        if(val >= 2 && val <= 6){
+            error.style.display = "none";
+            button.classList.add("active");
+        } else {
+            error.style.display = "block";
+            button.classList.remove("active");
+        }
+    });
+
+    input.addEventListener("keydown", (e) => {
+        if(e.key === "Enter" && button.classList.contains("active")){
+            Startgame();
+        }
+    });
+
+    function Startgame(){
+        const num = Number(input.value);
+        localStorage.setItem("numPlayers", num);
+        window.location.href = "game.html";
+    }
+</script>
+
+</body>
+</html>
